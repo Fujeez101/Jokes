@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Search";
+}
+
+<div class="container mt-5">
+    <h4>Search for a Joke</h4>
+    <hr />
+    
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="ShowSearchResults" method="get" class="d-flex gap-2">
+                <input name="SearchPhrase"
+                       class="form-control"
+                       placeholder="Enter search keyword..."
+                       required />
+                
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+            </form>
+            
+            <div class="mt-2">
+                <a asp-action="Index" class="text-secondary small">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+﻿@model ToDayJokesApp.Models.Joke
+
+@{
+    ViewData["Title"] = "Joke Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0">Joke Details</h5>
+                </div>
+                <div class="card-body bg-white p-4">
+                    <h6 class="text-muted text-uppercase small fw-bold">Question:</h6>
+                    <p class="h4 fw-bold text-dark mb-4">@Model.JokeQuestion</p>
+                    
+                    <hr class="text-muted" />
+                    
+                    <h6 class="text-muted text-uppercase small fw-bold">Answer:</h6>
+                    <p class="fs-5 text-primary">@Model.JokeAnswer</p>
+                </div>
+                <div class="card-footer bg-light border-0 py-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm shadow-sm">
+                        <i class="bi bi-pencil-square"></i> Edit Joke
+                    </a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-5">
+                <div class="card-header bg-primary text-white py-3">
+                    <h6 class="mb-0"><i class="bi bi-chat-left-text me-2"></i>Comments (@Model.Comments.Count)</h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="comment-list">
+                        @if (Model.Comments != null && Model.Comments.Any())
+                        {
+                            @foreach (var comment in Model.Comments)
+                            {
+                                <div class="p-3 mb-3 bg-light border-start border-primary border-4 rounded shadow-sm">
+                                    <p class="mb-1 text-dark">@comment.Content</p>
+                                    <small class="text-muted"><i class="bi bi-clock me-1"></i>@comment.CreatedAt.ToString("g")</small>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <p class="text-muted mb-0">No comments yet. Be the first to comment!</p>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mt-4 border-top pt-4">
+                        <h6 class="fw-bold mb-3">Add a Comment</h6>
+                        <form asp-action="AddComment" method="post">
+                            <input type="hidden" name="jokeId" value="@Model.Id" />
+                            <div class="form-group mb-3">
+                                <textarea name="content" class="form-control" rows="3" placeholder="Write your comment here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success px-4 shadow-sm">
+                                <i class="bi bi-send-fill me-1"></i> Post Comment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IdentityUser
+
+@{
+    ViewData["Title"] = "User Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                @* <div class="card-header bg-dark text-white text-center"> *@
+                    <h5 class="mb-0"> My Profile </h5>
+                </div>
+                <div class="card-body px-4 py-4">
+                    <div class="mb-4">
+                        <label class="text-muted small uppercase fw-bold">Email</label>
+                        <div class="fs-5 text-dark">@Model.Email</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="text-muted small uppercase fw-bold">UserID</label>
+                        <div class="p-2 bg-light border rounded text-monospace" style="font-size: 0.85rem; word-break: break-all;">
+                            @Model.Id
+                        </div>
+                    </div>
+
+                    @* <div class="border-top pt-3 text-center">
+                        <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-outline-secondary btn-sm">
+                            Manage Account
+                        </a>
+                    </div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
